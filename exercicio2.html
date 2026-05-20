@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de compras</title>
+    <script>
+        window.onload = inicio;
+        let listaItens = [];
+
+        function inicio() 
+        {
+            let botao = document.getElementById('btnAdiciona');
+            botao.addEventListener('click', adicionar);
+            let botao2 = document.getElementById('btnRemove');
+            botao2.addEventListener('click', remover);
+        }
+
+        function adicionar() 
+        {
+            let campoItem = document.getElementById('item');
+            let texto = campoItem.value;
+
+            // [comprado?, item]
+            listaItens.push([false, texto]);
+            campoItem.value = "";
+            atualizar();
+        }
+
+        function atualizar() 
+        {
+            let lista = document.getElementById('listaAComprar');
+            lista.innerHTML = "";
+            for (let i = 0; i < listaItens.length; i++) {
+                lista.innerHTML += "<li>" + listaItens[i][1] + "</li >";
+            }
+        }
+
+        function remover()
+        {
+            let numero = document.getElementById('numero');
+            let comprados = document.getElementById('listaComprados');
+            let id = (numero.value) - 1;
+            let Item = "";
+
+            console.log(listaItens);
+
+            if(id != null && id < listaItens.length)
+            {
+                Item = listaItens[id][1];
+                comprados.innerHTML += "<li>" + Item + "</li>";
+                listaItens.splice((id), 1);
+                atualizar();
+            }
+            else
+            {
+                console.log("Valor incorreto!");
+            }
+        }
+    </script>
+</head>
+
+<body>
+    <label for="">Item:</label>
+    <input type="text" id="item"><br>
+    <button id="btnAdiciona">Adicionar</button>
+    <h2>Comprar:</h2>
+    <ol id="listaAComprar"></ol>
+    <label for="">Remover:</label>
+    <input type="number" id="numero"><br>
+    <button id="btnRemove">Remover</button>
+    <h2>Comprado:</h2>
+    <ul id="listaComprados"></ul>
+</body>
+
+</html>

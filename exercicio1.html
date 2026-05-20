@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #btnAdicionar
+        {
+            width:150px;
+            height:40px;
+            font-family: Arial;
+        }
+        #campo
+        {
+            width:300px;
+            height:40px;
+            font-family: Arial;
+            font-size:30px;
+        }
+    </style>
+    <script>
+        window.onload = inicio;
+        let lista = new Array();
+
+        function inicio()
+        {
+            let adicionar = document.getElementById('btnAdicionar');
+            adicionar.addEventListener('click', add);
+        }
+
+        function add()
+        {
+            let quantidade = document.getElementById('qnt');
+            let listaN = document.getElementById("lista");
+            let texto = document.getElementById("campo"); 
+            let valorLista = campo.value;
+
+            if(texto.value != "") 
+            {
+                quantidade.innerHTML = "<p>Tamanho da lista: " + (lista.length + 1) + "</p>";
+
+                lista.push(valorLista);
+
+                listaN.innerHTML += "<li>" + valorLista + "</li>";
+                texto.value = "";
+            }
+            else
+            {
+                quantidade.innerHTML = "<p>Digite algum valor válido!</p>";
+            }
+        }
+    </script>
+</head>
+<body>
+    <input type='text' id="campo">
+    <div id="qnt">
+    </div>
+    <br><br>
+    <button id="btnAdicionar">
+        Adicionar
+    </button>
+    <ul id="lista">
+    </ul>
+</body>
+</html>

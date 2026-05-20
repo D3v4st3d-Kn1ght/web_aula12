@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #marcar
+        {
+            width:150px;
+            height:40px;
+            font-size:24px;
+            font-family:'Times New Roman', Times, serif;
+        }
+        #id
+        {
+            width:50px;
+            height:30px;
+            font-size:24px;
+        }
+    </style>
+    <script>
+        window.onload = inicio;
+        let listaAfazer = ["10 side leg raises","10 front leg raises","10 back leg raises","10 knee-to-elbows","10 side bends"];
+
+        function inicio()
+        {
+            let marcar = document.getElementById('marcar');
+            marcar.addEventListener('click', feito);
+            preencher();
+        }
+
+        function preencher()
+        {
+            afazer = document.getElementById("afazer");
+
+            if(listaAfazer.length >= 0) 
+            {
+                afazer.innerHTML = "";
+                for(var i = 0; i < listaAfazer.length; i++)
+                {
+                    afazer.innerHTML += "<li>" + listaAfazer[i] + "</li>";            
+                }
+            }
+        }
+
+        function feito()
+        {
+            let number = document.getElementById('id');
+            let feito = document.getElementById('feito');
+            let id = number.value - 1;
+
+            if(number.value != "" && id < listaAfazer.length)
+            {
+                let guardar = listaAfazer[id];
+                listaAfazer.splice(id, 1);
+                feito.innerHTML += "<li>" + guardar + "</li>";
+                preencher();
+            }
+            if(listaAfazer.length == 0)
+            {
+                number.value = "";
+            }
+        }
+
+    </script>
+</head>
+<body>
+    <div>A Fazer:</div>
+    <ul id="afazer">
+    </ul>
+    <div>Feito:</div>
+    <ul id="feito">
+    </ul>
+    <br>
+    <button id="marcar">Marcar</button>
+    <input type="number" id="id" min=1 max=5>
+</body>
+</html>
